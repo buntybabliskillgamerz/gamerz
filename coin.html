@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Toss</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Coin Toss</h1>
+  <a href="index.html">Back to Home</a>
+</header>
+
+<main>
+  <button id="tossBtn">Toss Coin</button>
+  <h2 id="coinResult"></h2>
+</main>
+
+<script>
+const tossBtn = document.getElementById('tossBtn');
+const coinResult = document.getElementById('coinResult');
+
+tossBtn.addEventListener('click', () => {
+  const outcome = Math.random() < 0.5 ? 'Heads' : 'Tails';
+  coinResult.textContent = `Result: ${outcome}`;
+});
+</script>
+</body>
+</html>

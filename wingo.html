@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wingo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Wingo Number Draw</h1>
+  <a href="index.html">Back to Home</a>
+</header>
+
+<main>
+  <button id="drawBtn">Draw Number</button>
+  <h2 id="numberResult"></h2>
+</main>
+
+<script>
+const drawBtn = document.getElementById('drawBtn');
+const numberResult = document.getElementById('numberResult');
+
+drawBtn.addEventListener('click', () => {
+  const number = Math.floor(Math.random()*50)+1;
+  numberResult.textContent = `Number drawn: ${number}`;
+});
+</script>
+</body>
+</html>

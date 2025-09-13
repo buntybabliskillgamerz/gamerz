@@ -1,0 +1,8 @@
+body { font-family: Arial; background:#0f172a; color:white; margin:0; }
+header { background:#1e293b; padding:15px; text-align:center; }
+nav a { color:#ffcc00; margin:0 10px; text-decoration:none; }
+nav a:hover { text-decoration: underline; }
+main { padding:20px; text-align:center; }
+canvas { background:#111827; border:2px solid #ffcc00; margin:20px auto; display:block; }
+button { padding:10px 20px; margin:10px; cursor:pointer; background:#ffcc00; border:none; color:#000; border-radius:5px; }
+h2 { margin: 20px 0; }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Ludo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background:#0f172a; color:white; font-family:Arial; text-align:center; }
+  #ludoBoard { display:grid; grid-template-columns: repeat(15, 30px); grid-template-rows: repeat(15, 30px); margin:20px auto; width:450px; }
+  .cell { width:30px; height:30px; border:1px solid #333; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .player { border-radius:50%; width:20px; height:20px; }
+  .red { background:red; }
+  .blue { background:blue; }
+  .yellow { background:yellow; }
+  .green { background:green; }
+  button { padding:10px 20px; margin:10px; background:#ffcc00; border:none; color:#000; border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+<h1>Advanced Ludo</h1>
+<a href="index.html" style="color:#ffcc00;">Back to Home</a>
+</header>
+
+<main>
+  <button id="rollBtn">Roll Dice</button>
+  <h2 id="diceResult">Dice: -</h2>
+  <h2 id="turnInfo">Current Turn: Player</h2>
+  <div id="ludoBoard"></div>
+</main>
+
+<script>
+const board = document.getElementById('ludoBoard');
+const diceResult = document.getElementById('diceResult');
+const turnInfo = document.getElementById('turnInfo');
+const rollBtn = document.getElementById('rollBtn');
+
+const size = 15;
+let cells = [];
+let players = {
+  red: { pos: -1 },
+  blue: { pos: -1 },
+  green: { pos: -1 },
+  yellow: { pos: -1 }
+};
+let order = ['red','blue','green','yellow'];
+let turn = 0;
+
+// Create board
+for(let i=0;i<size*size;i++){
+  const cell = document.createElement('div');
+  cell.classList.add('cell');
+  board.appendChild(cell);
+  cells.push(cell);
+}
+
+// Move token
+function moveToken(player, steps){
+  if(players[player].pos === -1 && steps === 6){
+    players[player].pos = 0;
+  } else if(players[player].pos !== -1){
+    players[player].pos += steps;
+    if(players[player].pos > 56) players[player].pos = 56; // home limit
+  }
+  updateBoard();
+}
+
+// Update board visuals
+function updateBoard(){
+  cells.forEach(cell => cell.innerHTML=''); // clear
+  for(let p in players){
+    if(players[p].pos > -1 && players[p].pos < 225){
+      cells[players[p].pos].innerHTML = `<div class="player ${p}"></div>`;
+    }
+  }
+}
+
+// Roll dice
+rollBtn.addEventListener('click', ()=>{
+  const dice = Math.floor(Math.random()*6)+1;
+  diceResult.textContent = `Dice: ${dice}`;
+  const currentPlayer = order[turn%4];
+  moveToken(currentPlayer,dice);
+
+  // Check win
+  if(players[currentPlayer].pos===56){
+    alert(`${currentPlayer.toUpperCase()} Wins!`);
+    // reset
+    for(let p in players) players[p].pos=-1;
+    updateBoard();
+  }
+
+  turn++;
+  turnInfo.textContent = `Current Turn: ${order[turn%4]}`;
+});
+</script>
+</body>
+</html>
